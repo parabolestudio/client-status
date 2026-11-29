@@ -1,6 +1,6 @@
 # HTML patterns
 
-Copy these exactly. Dates use the `Mon D — Mon D` format (em dash with spaces), e.g. `Oct 19 — Oct 30`. A single day is just `Nov 16`. Undated tasks show `To be scheduled`. Escape `&` as `&amp;` in names.
+Copy these exactly. Dates come from a task's `start` and `due` and use the `Mon D — Mon D` format (em dash with spaces), e.g. `Oct 19 — Oct 30`. When only one of the two is set it's just `Nov 16`. Undated tasks (both null) show `To be scheduled`. Escape `&` as `&amp;` in names.
 
 ## Tasks
 
@@ -107,12 +107,14 @@ No client-facing documents yet: the whole card body is `<div class="doc-empty">C
 </div>
 ```
 
-| Status | STYLE | Text |
+The left column is the project's `status` in the coordination app; the right column is what the page shows. The displayed text keeps its capital P — don't propagate the app's lower-case `In progress` onto the client page.
+
+| `status` | STYLE | Text |
 |---|---|---|
-| Planning | `background: var(--moss)` | Planning |
-| In Progress | `background: var(--accent-yellow)` | In Progress |
-| Wrapping up | `background: var(--warm-gray)` | Wrapping up |
-| Completed | `background: var(--off-black); color: var(--paper-white)` and the dot gets `style="background: var(--paper-white); opacity: 0.6;"` | Done |
+| `Planning` | `background: var(--moss)` | Planning |
+| `In progress` | `background: var(--accent-yellow)` | In Progress |
+| `Wrapping up` | `background: var(--warm-gray)` | Wrapping up |
+| `Completed` | `background: var(--off-black); color: var(--paper-white)` and the dot gets `style="background: var(--paper-white); opacity: 0.6;"` | Done |
 
 ## Index card (index.html)
 
@@ -134,4 +136,4 @@ Pill classes: `planning`, `in-progress`, `wrapping`.
 </a>
 ```
 
-Groups: `Active` (Planning + In Progress) and `Wrapping up`, each with a `<span class="group-count mono">N</span>`. Leave out a group with no projects. Footer: `Updated Month D, YYYY`.
+Groups: `Active` (Planning + In progress) and `Wrapping up`, each with a `<span class="group-count mono">N</span>`. Leave out a group with no projects. Footer: `Updated Month D, YYYY`.
